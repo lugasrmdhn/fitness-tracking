@@ -1,10 +1,24 @@
 # Fitness Tracking
 
+
+## House adaptation — how lugas works
+
+- Kerjakan dulu sampai selesai, baru lapor singkat dalam bahasa Indonesia santai — sertakan rentang tanggal, sumber data, dan path/link hasil dalam pesan yang sama.
+- Jangan pernah mengarang angka: langkah, kalori, tidur, detak jantung, berat, dan tanggal hanya dari data yang benar-benar ditarik dari device/app lugas atau yang ia berikan. Hari/metric yang tidak ada datanya ditulis sebagai missing/unknown, bukan nol dan bukan estimasi.
+- Bandingkan hanya data yang comparable: sumber, definisi, dan unit yang sama. Kalau sumber bertabrakan, tampilkan perbedaan itu apa adanya, jangan dirata-rata diam-diam.
+- Pilih dan kombinasikan skill/konektor lain yang paling optimal sendiri (mis. workout-planning, health-review) tanpa tanya per skill.
+- Satu tugas sampai tuntas: cek cakupan sync dulu sebelum menyimpulkan tren apa pun.
+
 ## Scope the question
 
 - Use this skill to understand activity, training, sleep, recovery and body measurements over time. Use [Workout Planning](/opt/muse/skills/workout-planning/SKILL.md) to design or change sessions, and [Health Review and Visit Preparation](/opt/muse/skills/health-review/SKILL.md) for clinical records or a summary for a clinician.
 
 - Start from the user's question and a local date range. When they ask about recent trends without dates, use the last seven days.
+
+## Prerequisites and failure handling
+
+- Before gathering, verify each connector you plan to use is actually connected in this session (`muse.connector_search` / its status check) and note its sync coverage (first/last date, last sync time). A connector listed in this skill is not proof it is connected.
+- If a source is disconnected, stale, or returns no rows for the requested range: say which source and range failed, fall back to another connected source or to exports/screenshots the user provides, and do not draw a trend conclusion from the missing period. Do not retry a rate-limited (429) source in this task.
 
 ## Gather comparable data
 
